@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  analytics:
+    build: .
+    ports:
+      - "8091:8091"
+    environment:
+      - PORT=8091
+      - ENV=development
+      - MONGODB_URI=mongodb://mongo:27017
+      - MONGODB_DATABASE=analytics
+      - ADMIN_API_KEY=${ADMIN_API_KEY:-}
+    depends_on:
+      - mongo
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
